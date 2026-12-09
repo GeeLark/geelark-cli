@@ -644,12 +644,15 @@ func newFacebookMaintenanceCmd(newClient clientFactory) *cobra.Command {
 }
 
 func newFacebookPubReelsCmd(newClient clientFactory) *cobra.Command {
-	var id, name, remark, description, video, page string
+	var id, name, remark, description, video, page, sameStyleUrl string
 	var scheduleAt int64
+	var sameStyleVoice, originalVoice int
+	var aiTag bool
 	cmd := &cobra.Command{
-		Use:     "facebook-pub-reels",
-		Short:   "Facebook publish Reels video",
-		Example: `  geelark-cli phone automation facebook-pub-reels --id "557536075321468390" --schedule-at 1741846843 --description "desc" --video "https://material.geelark.com/a.mp4"`,
+		Use:   "facebook-pub-reels",
+		Short: "Facebook publish Reels video",
+		Example: `  geelark-cli phone automation facebook-pub-reels --id "557536075321468390" --schedule-at 1741846843 --description "desc" --video "https://material.geelark.com/a.mp4"
+  geelark-cli phone automation facebook-pub-reels --id "557536075321468390" --schedule-at 1741846843 --description "desc" --video "https://material.geelark.com/a.mp4" --same-style-url "https://www.abc.com" --same-style-voice 50 --original-voice 50 --ai-tag`,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			c, err := newClient()
 			if err != nil {
@@ -664,6 +667,18 @@ func newFacebookPubReelsCmd(newClient clientFactory) *cobra.Command {
 			}
 			if page != "" {
 				body["page"] = page
+			}
+			if sameStyleUrl != "" {
+				body["sameStyleUrl"] = sameStyleUrl
+			}
+			if sameStyleVoice > 0 {
+				body["sameStyleVoice"] = sameStyleVoice
+			}
+			if originalVoice > 0 {
+				body["originalVoice"] = originalVoice
+			}
+			if aiTag {
+				body["aiTag"] = true
 			}
 			result, err := c.PostAndPrint("/open/v1/rpa/task/faceBookPubReels", body)
 			if err != nil {
@@ -680,6 +695,10 @@ func newFacebookPubReelsCmd(newClient clientFactory) *cobra.Command {
 	cmd.Flags().StringVar(&description, "description", "", "Caption (max 500 chars, required)")
 	cmd.Flags().StringVar(&video, "video", "", "Video URL (required)")
 	cmd.Flags().StringVar(&page, "page", "", "Page")
+	cmd.Flags().StringVar(&sameStyleUrl, "same-style-url", "", "Same style URL")
+	cmd.Flags().IntVar(&sameStyleVoice, "same-style-voice", 0, "Same style volume, 0-100")
+	cmd.Flags().IntVar(&originalVoice, "original-voice", 0, "Original voice volume, 0-100")
+	cmd.Flags().BoolVar(&aiTag, "ai-tag", false, "AI label, defaults to false")
 	_ = cmd.MarkFlagRequired("id")
 	_ = cmd.MarkFlagRequired("schedule-at")
 	_ = cmd.MarkFlagRequired("description")
@@ -1209,15 +1228,16 @@ func newInstagramLikeCmd(newClient clientFactory) *cobra.Command {
 }
 
 func newYouTubePubVideoCmd(newClient clientFactory) *cobra.Command {
-	var id, name, remark, title, description, video string
+	var id, name, remark, title, description, video, tags string
 	var scheduleAt int64
-	var isDisclosureMandatory bool
+	var isDisclosureMandatory, aiTag bool
 	var waitTimeAfterPublishing int
 	var waitTimeSet bool
 	cmd := &cobra.Command{
-		Use:     "youtube-pub-video",
-		Short:   "YouTube publish video",
-		Example: `  geelark-cli phone automation youtube-pub-video --id "557536075321468390" --schedule-at 1741846843 --title "title" --description "desc" --video "https://material.geelark.com/a.mp4"`,
+		Use:   "youtube-pub-video",
+		Short: "YouTube publish video",
+		Example: `  geelark-cli phone automation youtube-pub-video --id "557536075321468390" --schedule-at 1741846843 --title "title" --description "desc" --video "https://material.geelark.com/a.mp4"
+  geelark-cli phone automation youtube-pub-video --id "557536075321468390" --schedule-at 1741846843 --title "title" --description "desc" --video "https://material.geelark.com/a.mp4" --ai-tag --tags "tag1,tag2"`,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			c, err := newClient()
 			if err != nil {
@@ -1236,6 +1256,12 @@ func newYouTubePubVideoCmd(newClient clientFactory) *cobra.Command {
 			if waitTimeSet {
 				body["waitTimeAfterPublishing"] = waitTimeAfterPublishing
 			}
+			if aiTag {
+				body["aiTag"] = true
+			}
+			if tags != "" {
+				body["tags"] = strings.Split(tags, ",")
+			}
 			result, err := c.PostAndPrint("/open/v1/rpa/task/youtubePubVideo", body)
 			if err != nil {
 				return err
@@ -1253,6 +1279,8 @@ func newYouTubePubVideoCmd(newClient clientFactory) *cobra.Command {
 	cmd.Flags().StringVar(&video, "video", "", "Video URL (required)")
 	cmd.Flags().BoolVar(&isDisclosureMandatory, "is-disclosure-mandatory", false, "Whether to force disclosure (default false)")
 	cmd.Flags().IntVar(&waitTimeAfterPublishing, "wait-time-after-publishing", 0, "Waiting time after publishing, in minutes, 0-100")
+	cmd.Flags().BoolVar(&aiTag, "ai-tag", false, "AI label, defaults to false")
+	cmd.Flags().StringVar(&tags, "tags", "", "Comma-separated tags, up to 15 tags, each tag 1-30 chars")
 	_ = cmd.MarkFlagRequired("id")
 	_ = cmd.MarkFlagRequired("schedule-at")
 	_ = cmd.MarkFlagRequired("title")
@@ -1270,14 +1298,15 @@ func newYouTubePubVideoCmd(newClient clientFactory) *cobra.Command {
 }
 
 func newYouTubePubShortCmd(newClient clientFactory) *cobra.Command {
-	var id, name, remark, title, video, sameStyleUrl string
+	var id, name, remark, title, video, sameStyleUrl, description, tags string
 	var scheduleAt int64
 	var sameStyleVoice, originalVoice int
-	var isDisclosureMandatory, needShareLink bool
+	var isDisclosureMandatory, needShareLink, aiTag bool
 	cmd := &cobra.Command{
-		Use:     "youtube-pub-short",
-		Short:   "YouTube publish Short",
-		Example: `  geelark-cli phone automation youtube-pub-short --id "557536075321468390" --schedule-at 1741846843 --title "title" --video "https://material.geelark.com/a.mp4" --same-style-voice 50 --original-voice 50`,
+		Use:   "youtube-pub-short",
+		Short: "YouTube publish Short",
+		Example: `  geelark-cli phone automation youtube-pub-short --id "557536075321468390" --schedule-at 1741846843 --title "title" --video "https://material.geelark.com/a.mp4" --same-style-voice 50 --original-voice 50
+  geelark-cli phone automation youtube-pub-short --id "557536075321468390" --schedule-at 1741846843 --title "title" --video "https://material.geelark.com/a.mp4" --same-style-voice 50 --original-voice 50 --description "desc" --ai-tag --tags "tag1,tag2"`,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			c, err := newClient()
 			if err != nil {
@@ -1293,11 +1322,20 @@ func newYouTubePubShortCmd(newClient clientFactory) *cobra.Command {
 			if sameStyleUrl != "" {
 				body["sameStyleUrl"] = sameStyleUrl
 			}
+			if description != "" {
+				body["description"] = description
+			}
 			if isDisclosureMandatory {
 				body["isDisclosureMandatory"] = true
 			}
 			if needShareLink {
 				body["needShareLink"] = true
+			}
+			if aiTag {
+				body["aiTag"] = true
+			}
+			if tags != "" {
+				body["tags"] = strings.Split(tags, ",")
 			}
 			result, err := c.PostAndPrint("/open/v1/rpa/task/youtubePubShort", body)
 			if err != nil {
@@ -1318,6 +1356,9 @@ func newYouTubePubShortCmd(newClient clientFactory) *cobra.Command {
 	cmd.Flags().IntVar(&originalVoice, "original-voice", 0, "Original voice volume, 0-100 (required)")
 	cmd.Flags().BoolVar(&isDisclosureMandatory, "is-disclosure-mandatory", false, "Whether to force disclosure, defaults to false")
 	cmd.Flags().BoolVar(&needShareLink, "need-share-link", false, "Whether to retrieve the sharing link, defaults to false")
+	cmd.Flags().StringVar(&description, "description", "", "Description, up to 5000 chars")
+	cmd.Flags().BoolVar(&aiTag, "ai-tag", false, "AI label, defaults to false")
+	cmd.Flags().StringVar(&tags, "tags", "", "Comma-separated tags, up to 15 tags, each tag 1-30 chars")
 	_ = cmd.MarkFlagRequired("id")
 	_ = cmd.MarkFlagRequired("schedule-at")
 	_ = cmd.MarkFlagRequired("title")

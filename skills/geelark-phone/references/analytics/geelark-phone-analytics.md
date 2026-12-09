@@ -17,6 +17,7 @@ geelark-cli phone analytics <command> [flags]
 | `delete-account` | Delete an analytics account |
 | `data` | Get analytics account data |
 | `account-video-list` | Get video data list of an analytics account (TikTok only) |
+| `product-data` | Get product data list (products added to Analytics) |
 | `tags-list` | List analytics tags |
 | `tags-create` | Create an analytics tag |
 | `tags-update` | Update an analytics tag |
@@ -235,6 +236,61 @@ geelark-cli phone analytics account-video-list --account-id "581465531480044822"
 | 40005 | Account not found |
 | 40007 | Too many requests in a short time |
 | 43002 | Please upgrade to the Pro package before using it |
+
+## product-data
+
+Fetch analytics product data (title, shop, price, sold count, estimated GMV, rating, etc.). Each product has one snapshot per day (UTC+8). Requires Pro plan.
+
+| Flag | Description |
+|------|-------------|
+| `--page <n>` | Page number (required) |
+| `--page-size <n>` | Page size, 1-100 (required) |
+| `--product-id <text>` | Product ID filter |
+| `--data-date <text>` | Data date, `YYYY-MM-DD` (UTC+8); one snapshot per day |
+| `--created-id <text>` | User ID who added the product |
+
+```bash
+geelark-cli phone analytics product-data --page 1 --page-size 10
+geelark-cli phone analytics product-data --page 1 --page-size 10 --product-id "prod_id" --data-date "2026-12-08"
+```
+
+### Response Fields
+
+> Below is the `data` inner structure. The full response is wrapped in the standard envelope (`traceId` / `code` / `msg` / `data`), see [geelark-shared](../../../geelark-shared/SKILL.md#api-response-format).
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `total` | integer | Total count |
+| `page` | integer | Current page |
+| `pageSize` | integer | Page size |
+| `items[]` | array | Product data |
+| `items[].id` | string | Record ID |
+| `items[].productId` | string | Product ID |
+| `items[].title` | string | Product title |
+| `items[].shopName` | string | Shop name |
+| `items[].shopId` | string | Shop ID |
+| `items[].categoryPath` | string | Category path |
+| `items[].status` | integer | Product status |
+| `items[].salePrice` | number | Sale price |
+| `items[].originalPrice` | number | Original price |
+| `items[].currency` | string | Currency |
+| `items[].soldCount` | integer | Sold count |
+| `items[].estimatedGmv` | number | Estimated GMV |
+| `items[].rating` | number | Rating |
+| `items[].reviewCount` | integer | Review count (-1 = not yet updated) |
+| `items[].invalid` | integer | Whether the product is invalid |
+| `items[].remark` | string | Remark |
+| `items[].createdId` | string | User ID who added the product |
+| `items[].username` | string | Username who added the product |
+| `items[].createdTime` | integer | Product added timestamp (seconds) |
+| `items[].updatedDate` | string | Data update date (`yyyyMMdd`) |
+| `items[].dataTime` | string | Data date |
+
+### Error Codes
+
+| Code | Description |
+|------|-------------|
+| 43002 | Please upgrade to Pro plan to use this feature |
 
 ## tags-list
 

@@ -16,6 +16,9 @@ YouTube publish Short.
 | `--original-voice <n>` | Original voice volume, 0-100 (required; send 0 if not using same style) |
 | `--is-disclosure-mandatory` | Whether to force disclosure (default false) |
 | `--need-share-link` | Whether to retrieve the sharing link (default false) |
+| `--description <text>` | Description (max 5000 chars) |
+| `--ai-tag` | AI label (default false) |
+| `--tags <csv>` | Comma-separated tags, up to 15 tags, each tag 1-30 chars |
 | `--name <text>` | Task name (max 128 chars) |
 | `--remark <text>` | Remark (max 200 chars) |
 
@@ -23,6 +26,9 @@ YouTube publish Short.
 
 ```bash
 geelark-cli phone automation youtube-pub-short --id "557536075321468390" --schedule-at 1741846843 --title "My short" --video "https://material.geelark.com/a.mp4" --same-style-voice 0 --original-voice 0
+
+# With description, AI tag and video tags
+geelark-cli phone automation youtube-pub-short --id "557536075321468390" --schedule-at 1741846843 --title "My short" --video "https://material.geelark.com/a.mp4" --same-style-voice 50 --original-voice 50 --description "desc" --ai-tag --tags "tag1,tag2"
 ```
 
 ### Response Fields

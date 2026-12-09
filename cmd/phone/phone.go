@@ -559,6 +559,7 @@ func newUpdateCmd(newClient clientFactory) *cobra.Command {
 	var id, name, remarkStr, groupID, proxyID string
 	var tagIDs string
 	var dataJSON string
+	var netType int
 
 	cmd := &cobra.Command{
 		Use:   "update",
@@ -591,6 +592,9 @@ func newUpdateCmd(newClient clientFactory) *cobra.Command {
 			if proxyID != "" {
 				body["proxyId"] = proxyID
 			}
+			if cmd.Flags().Changed("net-type") {
+				body["netType"] = netType
+			}
 			if dataJSON != "" {
 				var extra map[string]interface{}
 				if err := json.Unmarshal([]byte(dataJSON), &extra); err != nil {
@@ -616,6 +620,7 @@ func newUpdateCmd(newClient clientFactory) *cobra.Command {
 	cmd.Flags().StringVar(&groupID, "group-id", "", "New group ID")
 	cmd.Flags().StringVar(&tagIDs, "tag-ids", "", "Comma-separated tag IDs")
 	cmd.Flags().StringVar(&proxyID, "proxy-id", "", "Proxy ID")
+	cmd.Flags().IntVar(&netType, "net-type", -1, "Network type: 0=Wi-Fi, 1=Mobile, 2=Based on IP (Android 12/13/14/15/16 only)")
 	cmd.Flags().StringVar(&dataJSON, "data", "", "Additional JSON data (e.g. proxyConfig)")
 	_ = cmd.MarkFlagRequired("id")
 
@@ -1515,7 +1520,7 @@ Use 'create' for batch creation or advanced parameters.`,
 	cmd.Flags().StringVar(&profileGroup, "profile-group", "", "Group name (auto-created if not exists)")
 	cmd.Flags().StringVar(&profileTags, "profile-tags", "", "Comma-separated tag names (auto-created if not exists)")
 	cmd.Flags().StringVar(&profileNote, "profile-note", "", "Remark/note for the cloud phone")
-	cmd.Flags().IntVar(&netType, "net-type", -1, "Network type: 0=Wi-Fi, 1=Mobile (Android 12/13/15 only)")
+	cmd.Flags().IntVar(&netType, "net-type", -1, "Network type: 0=Wi-Fi, 1=Mobile, 2=Based on IP (Android 12/13/14/15/16 only)")
 	cmd.Flags().StringVar(&phoneNumber, "phone-number", "", "Custom phone number (auto-generated if empty)")
 	cmd.Flags().StringVar(&phoneName, "phone-name", "", "Device name (auto-generated if empty, not supported on Android 9/11)")
 	_ = cmd.MarkFlagRequired("profile-name")

@@ -22,6 +22,7 @@ func newAnalyticsCmd(newClient clientFactory) *cobra.Command {
 	cmd.AddCommand(newAnalyticsDeleteAccountCmd(newClient))
 	cmd.AddCommand(newAnalyticsDataCmd(newClient))
 	cmd.AddCommand(newAnalyticsAccountVideoListCmd(newClient))
+	cmd.AddCommand(newAnalyticsProductDataCmd(newClient))
 	cmd.AddCommand(newAnalyticsTagsListCmd(newClient))
 	cmd.AddCommand(newAnalyticsTagsCreateCmd(newClient))
 	cmd.AddCommand(newAnalyticsTagsUpdateCmd(newClient))
@@ -373,6 +374,55 @@ Account ID is the id field of 'analytics accounts-list' / 'analytics data'.`,
 	cmd.Flags().StringVar(&sortField, "sort-field", "", "Data sort field: createTime/diggCount/playCount/commentCount/collectCount/shareCount")
 	cmd.Flags().StringVar(&sortOrder, "sort-order", "", "Sort order: asc or desc")
 	_ = cmd.MarkFlagRequired("account-id")
+
+	return cmd
+}
+
+func newAnalyticsProductDataCmd(newClient clientFactory) *cobra.Command {
+	var productId, dataDate, createdId string
+	var page, pageSize int
+
+	cmd := &cobra.Command{
+		Use:   "product-data",
+		Short: "Get product data list",
+		Long: `Fetch analytics product data (title, shop, price, sold count, estimated GMV, rating, etc.).
+Each product has one snapshot per day (UTC+8). Requires Pro plan.`,
+		Example: `  geelark-cli phone analytics product-data --page 1 --page-size 10
+  geelark-cli phone analytics product-data --page 1 --page-size 10 --product-id "prod_id" --data-date "2026-12-08"`,
+		RunE: func(cmd *cobra.Command, args []string) error {
+			c, err := newClient()
+			if err != nil {
+				return err
+			}
+			body := map[string]interface{}{
+				"page":     page,
+				"pageSize": pageSize,
+			}
+			if productId != "" {
+				body["productId"] = productId
+			}
+			if dataDate != "" {
+				body["dataDate"] = dataDate
+			}
+			if createdId != "" {
+				body["createdId"] = createdId
+			}
+			result, err := c.PostAndPrint("/open/v1/analytics/products/data", body)
+			if err != nil {
+				return err
+			}
+			fmt.Println(result)
+			return nil
+		},
+	}
+
+	cmd.Flags().IntVar(&page, "page", 1, "Page number (required)")
+	cmd.Flags().IntVar(&pageSize, "page-size", 10, "Page size (1-100) (required)")
+	cmd.Flags().StringVar(&productId, "product-id", "", "Product ID filter")
+	cmd.Flags().StringVar(&dataDate, "data-date", "", "Data date, YYYY-MM-DD (UTC+8); snapshot per day")
+	cmd.Flags().StringVar(&createdId, "created-id", "", "User ID who added the product")
+	_ = cmd.MarkFlagRequired("page")
+	_ = cmd.MarkFlagRequired("page-size")
 
 	return cmd
 }

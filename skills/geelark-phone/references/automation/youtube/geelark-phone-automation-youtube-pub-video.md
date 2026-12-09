@@ -16,11 +16,16 @@ YouTube publish video.
 | `--remark <text>` | Remark (max 200 chars) |
 | `--is-disclosure-mandatory` | Whether to force disclosure (default false) |
 | `--wait-time-after-publishing <n>` | Waiting time after publishing, in minutes, 0-100 (optional) |
+| `--ai-tag` | AI label (default false) |
+| `--tags <csv>` | Comma-separated tags, up to 15 tags, each tag 1-30 chars |
 
 ## Example
 
 ```bash
 geelark-cli phone automation youtube-pub-video --id "557536075321468390" --schedule-at 1741846843 --title "My video" --description "Description" --video "https://material.geelark.com/a.mp4"
+
+# With AI tag and video tags
+geelark-cli phone automation youtube-pub-video --id "557536075321468390" --schedule-at 1741846843 --title "My video" --description "Description" --video "https://material.geelark.com/a.mp4" --ai-tag --tags "tag1,tag2"
 ```
 
 ### Response Fields

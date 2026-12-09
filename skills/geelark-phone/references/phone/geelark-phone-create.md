@@ -36,7 +36,7 @@ Batch create cloud phones. Basic plan supports 1 at a time; Pro plan supports ba
 | `surfaceBrandName` | No | Phone brand (from brand-list) |
 | `surfaceModelName` | No | Phone model (from brand-list) |
 | `isTeamBrand` | No | Whether brand is team-uploaded |
-| `netType` | No | Network: 0=Wi-Fi, 1=Mobile (Android 12/13/15 only) |
+| `netType` | No | Network: 0=Wi-Fi, 1=Mobile, 2=Based on IP (Android 12/13/14/15/16 only) |
 | `phoneNumber` | No | Custom phone number (auto-generated if empty) |
 | `phoneName` | No | Device name (auto-generated if empty, not on Android 9/11) |
 | `wifiId` | No | Wi-Fi name, max 16 chars |

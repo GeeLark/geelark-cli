@@ -727,13 +727,14 @@ func newInstagramSearchCmd(newClient clientFactory) *cobra.Command {
 	var eid, name, remark string
 	var scheduleAt int64
 	var searchKeywords string
+	var duration int
 
 	cmd := &cobra.Command{
 		Use:   "instagram-search",
 		Short: "Instagram search hashtags and browse posts",
 		Long:  "Create an Instagram automation task to search hashtags and browse posts.",
 		Example: `  geelark-cli browser automation instagram-search --eid "557536075321468390" --schedule-at 1741846843 --search-keywords "hello,world"
-  geelark-cli browser automation instagram-search --eid "557536075321468390" --schedule-at 1741846843 --search-keywords "hello" --name "myTask"`,
+  geelark-cli browser automation instagram-search --eid "557536075321468390" --schedule-at 1741846843 --search-keywords "hello" --duration 30 --name "myTask"`,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			c, err := newClient()
 			if err != nil {
@@ -750,6 +751,9 @@ func newInstagramSearchCmd(newClient clientFactory) *cobra.Command {
 			if remark != "" {
 				body["remark"] = remark
 			}
+			if duration > 0 {
+				body["duration"] = duration
+			}
 			result, err := c.PostBrowserAndPrint("/api/v1/browser/task/instagramSearch", body)
 			if err != nil {
 				return err
@@ -764,6 +768,7 @@ func newInstagramSearchCmd(newClient clientFactory) *cobra.Command {
 	cmd.Flags().StringVar(&remark, "remark", "", "Remark (max 200 chars)")
 	cmd.Flags().Int64Var(&scheduleAt, "schedule-at", 0, "Schedule time, second-level timestamp (required)")
 	cmd.Flags().StringVar(&searchKeywords, "search-keywords", "", "Comma-separated search keywords (required)")
+	cmd.Flags().IntVar(&duration, "duration", 0, "Duration in minutes, max 60; if not passed or 0, the duration is random")
 	_ = cmd.MarkFlagRequired("eid")
 	_ = cmd.MarkFlagRequired("schedule-at")
 	_ = cmd.MarkFlagRequired("search-keywords")
@@ -773,13 +778,14 @@ func newInstagramSearchCmd(newClient clientFactory) *cobra.Command {
 func newInstagramLikeCmd(newClient clientFactory) *cobra.Command {
 	var eid, name, remark string
 	var scheduleAt int64
+	var duration int
 
 	cmd := &cobra.Command{
 		Use:   "instagram-like",
 		Short: "Browse and like Instagram feed",
 		Long:  "Create an Instagram automation task to browse and like posts in the feed.",
 		Example: `  geelark-cli browser automation instagram-like --eid "557536075321468390" --schedule-at 1741846843
-  geelark-cli browser automation instagram-like --eid "557536075321468390" --schedule-at 1741846843 --name "myTask"`,
+  geelark-cli browser automation instagram-like --eid "557536075321468390" --schedule-at 1741846843 --duration 30 --name "myTask"`,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			c, err := newClient()
 			if err != nil {
@@ -795,6 +801,9 @@ func newInstagramLikeCmd(newClient clientFactory) *cobra.Command {
 			if remark != "" {
 				body["remark"] = remark
 			}
+			if duration > 0 {
+				body["duration"] = duration
+			}
 			result, err := c.PostBrowserAndPrint("/api/v1/browser/task/instagramLike", body)
 			if err != nil {
 				return err
@@ -808,6 +817,7 @@ func newInstagramLikeCmd(newClient clientFactory) *cobra.Command {
 	cmd.Flags().StringVar(&name, "name", "", "Task name (max 128 chars)")
 	cmd.Flags().StringVar(&remark, "remark", "", "Remark (max 200 chars)")
 	cmd.Flags().Int64Var(&scheduleAt, "schedule-at", 0, "Schedule time, second-level timestamp (required)")
+	cmd.Flags().IntVar(&duration, "duration", 0, "Duration in minutes, max 60; if not passed or 0, the duration is random")
 	_ = cmd.MarkFlagRequired("eid")
 	_ = cmd.MarkFlagRequired("schedule-at")
 	return cmd

@@ -12,6 +12,7 @@ Update cloud phone information. **Do not call while starting a cloud phone.**
 | `--group-id <text>` | New group ID |
 | `--tag-ids <csv>` | New tag IDs |
 | `--proxy-id <text>` | Proxy ID |
+| `--net-type <n>` | Network type: 0=Wi-Fi, 1=Mobile, 2=Based on IP (Android 12/13/14/15/16 only) |
 | `--data <json>` | Additional JSON data (e.g. proxyConfig, chargeMode, phoneNumber) |
 
 ### Proxy Config (proxyConfig in --data)
@@ -53,6 +54,9 @@ geelark-cli phone update --id "phone_id" --group-id "group_id" --tag-ids "tag1,t
 
 # Update proxy via proxyConfig
 geelark-cli phone update --id "phone_id" --data "{\"proxyConfig\":{\"typeId\":1,\"server\":\"1.2.3.4\",\"port\":1080,\"username\":\"u\",\"password\":\"p\"}}"
+
+# Update network type
+geelark-cli phone update --id "phone_id" --net-type 2
 
 # Update charge mode
 geelark-cli phone update --id "phone_id" --data "{\"chargeMode\":1}"
