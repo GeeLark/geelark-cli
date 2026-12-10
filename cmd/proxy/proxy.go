@@ -69,7 +69,7 @@ only proxies matching all provided filters are returned.`,
 				body["scheme"] = scheme
 			}
 			if groupID != "" {
-				body["groupIds"] = []string{groupID}
+				body["groupIds"] = strings.Split(groupID, ",")
 			}
 			if remark != "" {
 				body["remark"] = remark
@@ -92,7 +92,7 @@ only proxies matching all provided filters are returned.`,
 	cmd.Flags().StringVar(&ids, "ids", "", "Comma-separated proxy IDs")
 	cmd.Flags().StringVar(&serialNos, "serial-nos", "", "Comma-separated proxy serial numbers (max 10, numeric only)")
 	cmd.Flags().StringVar(&scheme, "scheme", "", "Proxy type: socks5, http, https")
-	cmd.Flags().StringVar(&groupID, "proxy-group-id", "", "Proxy group ID to filter, numeric (\"0\" = ungrouped)")
+	cmd.Flags().StringVar(&groupID, "proxy-group-id", "", "Comma-separated proxy group IDs to filter, numeric (\"0\" = ungrouped)")
 	cmd.Flags().StringVar(&remark, "remark", "", "Remark, fuzzy match")
 	cmd.Flags().StringVar(&config, "config", "", "Proxy configuration, fuzzy match (format: scheme://server:port)")
 

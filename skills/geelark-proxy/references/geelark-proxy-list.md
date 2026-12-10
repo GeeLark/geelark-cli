@@ -11,7 +11,7 @@ List all proxies with pagination. Optional filters can be combined; only proxies
 | `--ids <csv>` | Filter by proxy IDs, comma-separated |
 | `--serial-nos <csv>` | Filter by proxy serial numbers, comma-separated (max 10, numeric only) |
 | `--scheme <text>` | Filter by proxy type: socks5, http, https |
-| `--proxy-group-id <text>` | Filter by proxy group ID, numeric (`"0"` = ungrouped) |
+| `--proxy-group-id <csv>` | Filter by proxy group IDs, comma-separated, numeric (`"0"` = ungrouped) |
 | `--remark <text>` | Filter by remark, fuzzy match |
 | `--config <text>` | Filter by proxy configuration, fuzzy match (format: scheme://server:port) |
 
@@ -24,8 +24,9 @@ geelark-cli proxy list --page 1 --page-size 10
 # Filter by ID
 geelark-cli proxy list --ids "493188072704313353"
 
-# Filter by proxy group
+# Filter by proxy group (comma-separated for multiple groups)
 geelark-cli proxy list --page 1 --page-size 10 --proxy-group-id "123456789012345678"
+geelark-cli proxy list --page 1 --page-size 10 --proxy-group-id "0,123456789012345678"
 
 # Show only ungrouped proxies
 geelark-cli proxy list --page 1 --page-size 10 --proxy-group-id "0"
