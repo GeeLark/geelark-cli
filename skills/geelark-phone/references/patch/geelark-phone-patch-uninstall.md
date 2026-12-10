@@ -1,9 +1,9 @@
 # phone patch uninstall
 
-Uninstall an Xposed patch from a cloud phone. Supports Android 12/13/14/15/16.
+Uninstall an Xposed patch from a cloud phone. Supports Android 12-17.
 
 - Android 12/13/15: pass `--patch-id`.
-- Android 14/16: pass `--patch-name` (must match the one used at install time).
+- Android 14/16/17: pass `--patch-name` (must match the one used at install time).
 
 ## Key Flags
 
@@ -11,7 +11,7 @@ Uninstall an Xposed patch from a cloud phone. Supports Android 12/13/14/15/16.
 |------|-------------|
 | `--id <text>` | Cloud phone ID (required) |
 | `--patch-id <text>` | Patch ID, for Android 12/13/15 |
-| `--patch-name <text>` | Patch name used at install time, for Android 14/16 |
+| `--patch-name <text>` | Patch name used at install time, for Android 14/16/17 |
 
 ## Examples
 
@@ -19,7 +19,7 @@ Uninstall an Xposed patch from a cloud phone. Supports Android 12/13/14/15/16.
 # Android 12/13/15
 geelark-cli phone patch uninstall --id "532930887177274368" --patch-id "sdktest"
 
-# Android 14/16
+# Android 14/16/17
 geelark-cli phone patch uninstall --id "643654639442503208" --patch-name "hookplugin-debug"
 ```
 

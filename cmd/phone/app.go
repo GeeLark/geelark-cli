@@ -667,8 +667,8 @@ func newTeamAppSetKeepAliveCmd(newClient clientFactory) *cobra.Command {
 		Use:   "set-keep-alive",
 		Short: "Enable or disable team app keep-alive",
 		Long: `Enable or disable keep-alive for a team application. Requires Pro plan.
-Only Android 12/13/14/15 supported. One app can be kept alive at max.
-On Android 12/13/15, restart the app after enabling. On Android 14, it takes effect immediately.`,
+Only Android 12-17 are supported. One app can be kept alive at max.
+On Android 12/13/15, restart the app after enabling. On Android 14/16/17, it takes effect immediately.`,
 		Example: `  geelark-cli phone app team-app set-keep-alive --id "497652752864775437" --opera 1`,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			c, err := newClient()
@@ -785,7 +785,7 @@ func newTeamAppSetHideCmd(newClient clientFactory) *cobra.Command {
 		Use:   "set-hide",
 		Short: "Set team app hidden status",
 		Long: `Set the hiding status of a team app.
-Only supported on Android 12, 13, and 15 cloud phones.`,
+Only supported on Android 12-17 cloud phones.`,
 		Example: `  geelark-cli phone app team-app set-hide --id "team_app_id" --opera 1
   geelark-cli phone app team-app set-hide --id "team_app_id" --opera 0`,
 		RunE: func(cmd *cobra.Command, args []string) error {

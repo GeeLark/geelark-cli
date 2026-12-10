@@ -61,7 +61,7 @@ func newADBSetStatusCmd(newClient clientFactory) *cobra.Command {
 		Use:   "set-status",
 		Short: "Enable or disable ADB",
 		Long: `Enable or disable ADB on cloud phones.
-Supports Android 9/11/12/13/14/15/16. Cloud phone must be started first.
+Supports Android 9-17. Cloud phone must be started first.
 After enabling, wait ~3 seconds before retrieving connection info.`,
 		Example: `  geelark-cli phone adb set-status --ids "id1,id2" --open
   geelark-cli phone adb set-status --ids "id1" --open=false`,

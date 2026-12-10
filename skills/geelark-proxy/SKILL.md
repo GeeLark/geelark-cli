@@ -75,6 +75,9 @@ geelark-cli proxy simple-add --scheme socks5 --server 192.3.8.1 --port 8000 --pr
 
 # List proxies filtered by group
 geelark-cli proxy list --page 1 --page-size 10 --proxy-group-id "123456789012345678"
+
+# List proxies with combined filters (serial numbers, type, remark, config)
+geelark-cli proxy list --page 1 --page-size 10 --serial-nos "1,2" --scheme socks5 --remark "test proxy" --config "192.3.8.1"
 ```
 
 ## Notes

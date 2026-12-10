@@ -545,7 +545,7 @@ The --data flag accepts a JSON array of environment parameters.`,
 		},
 	}
 
-	cmd.Flags().StringVar(&mobileType, "mobile-type", "Android 12", "Cloud phone type (Android 9/10/11/12/13/14/15/16)")
+	cmd.Flags().StringVar(&mobileType, "mobile-type", "Android 12", "Cloud phone type (Android 9/10/11/12/13/14/15/16/17)")
 	cmd.Flags().IntVar(&chargeMode, "charge-mode", 0, "Billing mode: 0=on-demand, 1=monthly")
 	cmd.Flags().StringVar(&region, "region", "", "Region: cn, sgp, us (required)")
 	cmd.Flags().StringVar(&dataJSON, "data", "", "JSON array of environment parameters (required)")
@@ -620,7 +620,7 @@ func newUpdateCmd(newClient clientFactory) *cobra.Command {
 	cmd.Flags().StringVar(&groupID, "group-id", "", "New group ID")
 	cmd.Flags().StringVar(&tagIDs, "tag-ids", "", "Comma-separated tag IDs")
 	cmd.Flags().StringVar(&proxyID, "proxy-id", "", "Proxy ID")
-	cmd.Flags().IntVar(&netType, "net-type", -1, "Network type: 0=Wi-Fi, 1=Mobile, 2=Based on IP (Android 12/13/14/15/16 only)")
+	cmd.Flags().IntVar(&netType, "net-type", -1, "Network type: 0=Wi-Fi, 1=Mobile, 2=Based on IP (Android 12/13/14/15/16/17 only)")
 	cmd.Flags().StringVar(&dataJSON, "data", "", "Additional JSON data (e.g. proxyConfig)")
 	_ = cmd.MarkFlagRequired("id")
 
@@ -818,7 +818,7 @@ By default, brand/model is randomized.`,
 	cmd.Flags().BoolVar(&keepPhoneNumber, "keep-phone-number", false, "Preserve phone number")
 	cmd.Flags().BoolVar(&keepRegion, "keep-region", false, "Preserve region (otherwise follows proxy)")
 	cmd.Flags().BoolVar(&keepLanguage, "keep-language", false, "Preserve language (otherwise defaults to English)")
-	cmd.Flags().StringVar(&mobileType, "mobile-type", "", "Change mobile type: Android 9, 10, 11, 12, 13, 14, 15, 16")
+	cmd.Flags().StringVar(&mobileType, "mobile-type", "", "Change mobile type: Android 9, 10, 11, 12, 13, 14, 15, 16, 17")
 	_ = cmd.MarkFlagRequired("id")
 
 	return cmd
@@ -909,7 +909,7 @@ func newSetRootCmd(newClient clientFactory) *cobra.Command {
 		Use:   "set-root",
 		Short: "Set root status on cloud phones",
 		Long: `Enable or disable root on cloud phones.
-Supports Android 12/13/14/15/16. Cloud phone must be started first.`,
+Supports Android 12/13/14/15/16/17. Cloud phone must be started first.`,
 		Example: `  geelark-cli phone set-root --ids "id1,id2" --open
   geelark-cli phone set-root --ids "id1" --open=false`,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -1112,7 +1112,7 @@ func newBrandListCmd(newClient clientFactory) *cobra.Command {
 		},
 	}
 
-	cmd.Flags().IntVar(&androidVer, "android-ver", 12, "Android version (10-16)")
+	cmd.Flags().IntVar(&androidVer, "android-ver", 12, "Android version (10-17)")
 	_ = cmd.MarkFlagRequired("android-ver")
 	return cmd
 }
@@ -1146,7 +1146,7 @@ func newBrandTeamListCmd(newClient clientFactory) *cobra.Command {
 
 	cmd.Flags().IntVar(&page, "page", 1, "Page number, min 1")
 	cmd.Flags().IntVar(&pageSize, "page-size", 10, "Page size, 1-100")
-	cmd.Flags().IntVar(&androidVer, "android-ver", 12, "Android version (9-16)")
+	cmd.Flags().IntVar(&androidVer, "android-ver", 12, "Android version (9-17)")
 	_ = cmd.MarkFlagRequired("android-ver")
 	return cmd
 }
@@ -1197,7 +1197,7 @@ func newSetNetTypeCmd(newClient clientFactory) *cobra.Command {
 		Use:   "set-net-type",
 		Short: "Set cloud phone network type",
 		Long: `Set the network connection mode of a cloud phone.
-0=Wi-Fi, 1=Mobile. Only supported on Android 12/13/15.`,
+0=Wi-Fi, 1=Mobile. Only supported on Android 12-17.`,
 		Example: `  geelark-cli phone set-net-type --id "phone_id" --net-type 0
   geelark-cli phone set-net-type --id "phone_id" --net-type 0 --wifi-id "TP-link"`,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -1236,7 +1236,7 @@ func newHideAccessibilityCmd(newClient clientFactory) *cobra.Command {
 		Use:   "hide-accessibility",
 		Short: "Hide accessibility in apps",
 		Long: `Hide the cloud phone accessibility service from specified apps.
-Supports Android 12/13/15. Overwrites previous configuration.`,
+Supports Android 12-17. Overwrites previous configuration.`,
 		Example: `  geelark-cli phone hide-accessibility --ids "id1,id2" --pkg-name "com.zhiliaoapp.musically"`,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			c, err := newClient()
@@ -1257,7 +1257,7 @@ Supports Android 12/13/15. Overwrites previous configuration.`,
 	}
 
 	cmd.Flags().StringVar(&ids, "ids", "", "Comma-separated cloud phone IDs (required)")
-	cmd.Flags().StringVar(&pkgName, "pkg-name", "", "Comma-separated app package names (required)")
+	cmd.Flags().StringVar(&pkgName, "pkg-name", "", "Comma-separated app package names. On Android 14/16/17 pass your app's own package name; on Android 12/13/15 pass the package name of the app to hide from, e.g. com.zhiliaoapp.musically (required)")
 	_ = cmd.MarkFlagRequired("ids")
 	_ = cmd.MarkFlagRequired("pkg-name")
 	return cmd
@@ -1391,8 +1391,8 @@ func newNetConfigSetCmd(newClient clientFactory) *cobra.Command {
 		Use:     "net-config-set",
 		Short:   "Set cloud phone network config",
 		Long: `Modify cloud phone network settings including access blacklist and proxy direct whitelist.
-Blacklist: max 3 domains, supports Android 9/10/11/12/13/15.
-Proxy direct whitelist: max 3 domains bypassing the proxy, supports Android 12/13/14/15/16.
+Blacklist: max 3 domains, supports Android 9-17.
+Proxy direct whitelist: max 3 domains bypassing the proxy, supports Android 12-17.
 Each list is only updated when its flag is explicitly set; pass an empty string to clear it.`,
 		Example: `  geelark-cli phone net-config-set --blacklist "a.com,b.com"
   geelark-cli phone net-config-set --blacklist ""
@@ -1511,7 +1511,7 @@ Use 'create' for batch creation or advanced parameters.`,
 	}
 
 	cmd.Flags().StringVar(&profileName, "profile-name", "", "Cloud phone name (required)")
-	cmd.Flags().StringVar(&mobileType, "mobile-type", "Android 12", "Cloud phone type (Android 9/10/11/12/13/14/15/16)")
+	cmd.Flags().StringVar(&mobileType, "mobile-type", "Android 12", "Cloud phone type (Android 9/10/11/12/13/14/15/16/17)")
 	cmd.Flags().IntVar(&chargeMode, "charge-mode", 0, "Billing mode: 0=on-demand, 1=monthly")
 	cmd.Flags().StringVar(&region, "region", "", "Region: cn, sgp, us (required)")
 	cmd.Flags().StringVar(&proxyInformation, "proxy-information", "", "Proxy info, e.g. socks5://user:pass@host:port")
@@ -1520,7 +1520,7 @@ Use 'create' for batch creation or advanced parameters.`,
 	cmd.Flags().StringVar(&profileGroup, "profile-group", "", "Group name (auto-created if not exists)")
 	cmd.Flags().StringVar(&profileTags, "profile-tags", "", "Comma-separated tag names (auto-created if not exists)")
 	cmd.Flags().StringVar(&profileNote, "profile-note", "", "Remark/note for the cloud phone")
-	cmd.Flags().IntVar(&netType, "net-type", -1, "Network type: 0=Wi-Fi, 1=Mobile, 2=Based on IP (Android 12/13/14/15/16 only)")
+	cmd.Flags().IntVar(&netType, "net-type", -1, "Network type: 0=Wi-Fi, 1=Mobile, 2=Based on IP (Android 12/13/14/15/16/17 only)")
 	cmd.Flags().StringVar(&phoneNumber, "phone-number", "", "Custom phone number (auto-generated if empty)")
 	cmd.Flags().StringVar(&phoneName, "phone-name", "", "Device name (auto-generated if empty, not supported on Android 9/11)")
 	_ = cmd.MarkFlagRequired("profile-name")

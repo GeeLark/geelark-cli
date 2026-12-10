@@ -1,6 +1,6 @@
 # phone set-gps
 
-Set GPS location for cloud phones (batch). Longitude: [-180.0, 180.0], Latitude: [-90.0, 90.0]. Not supported on Android 16.
+Set GPS location for cloud phones (batch). Longitude: [-180.0, 180.0], Latitude: [-90.0, 90.0].
 Optional extended fields per phone (all except latitude/longitude are optional; unset fields keep the phone's existing values): `bearing` (degrees, (0, 360]), `speed` (m/s, (0, 343]), `altitude` (meters, [-50000, 100000]), `accuracy` (meters, (0, 100]), `satellites` (0-36), `randomGps` object.
 `randomGps`: `{"status":true,"radius":500,"unit":"m"}` — when enabled, each GPS push generates a random position within the radius around the given point; `radius` range is [1, 100] for `km` or [1, 100000] for `m`. The saved value is still the original point; the random range does not accumulate.
 Extended field support varies by Android version (see table below); latitude/longitude and random GPS are supported on all models.
@@ -12,6 +12,10 @@ Extended field support varies by Android version (see table below); latitude/lon
 | 11 | No | No | Yes | Yes | No |
 | 12 | Yes | Yes | Yes | Yes | Yes |
 | 13 | Yes | Yes | Yes | Yes | Yes |
+| 14 | No | No | Yes | No | No |
+| 15 | Yes | Yes | Yes | Yes | Yes |
+| 16 | No | No | Yes | No | No |
+| 17 | No | No | Yes | No | No |
 
 ## Key Flags
 

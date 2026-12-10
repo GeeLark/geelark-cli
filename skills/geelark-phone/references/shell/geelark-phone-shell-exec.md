@@ -1,6 +1,6 @@
 # phone shell exec
 
-Execute a shell command on a running cloud phone. Supports Android 10/12/13/14/15/16.
+Execute a shell command on a running cloud phone. Supports Android 10/12/13/14/15/16/17.
 
 ## Key Flags
 

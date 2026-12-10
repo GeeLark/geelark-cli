@@ -38,15 +38,17 @@ func NewCmd(newClient clientFactory) *cobra.Command {
 
 func newListCmd(newClient clientFactory) *cobra.Command {
 	var page, pageSize int
-	var ids, proxyGroupID string
+	var ids, serialNos, scheme, groupID, remark, config string
 
 	cmd := &cobra.Command{
 		Use:   "list",
 		Short: "List all proxies",
-		Long:  "Get all proxies with pagination. Optionally filter by proxy group ID.",
+		Long: `Get all proxies with pagination. Optional filters can be combined;
+only proxies matching all provided filters are returned.`,
 		Example: `  geelark-cli proxy list --page 1 --page-size 10
   geelark-cli proxy list --page 1 --page-size 10 --proxy-group-id "123456789012345678"
-  geelark-cli proxy list --ids "id1,id2"`,
+  geelark-cli proxy list --ids "id1,id2"
+  geelark-cli proxy list --page 1 --page-size 10 --serial-nos "1,2" --scheme socks5 --remark "test proxy" --config "192.3.8.1"`,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			c, err := newClient()
 			if err != nil {
@@ -60,8 +62,20 @@ func newListCmd(newClient clientFactory) *cobra.Command {
 			if ids != "" {
 				body["ids"] = strings.Split(ids, ",")
 			}
-			if proxyGroupID != "" {
-				body["proxyGroupId"] = proxyGroupID
+			if serialNos != "" {
+				body["serialNos"] = strings.Split(serialNos, ",")
+			}
+			if scheme != "" {
+				body["scheme"] = scheme
+			}
+			if groupID != "" {
+				body["groupId"] = groupID
+			}
+			if remark != "" {
+				body["remark"] = remark
+			}
+			if config != "" {
+				body["config"] = config
 			}
 
 			result, err := c.PostAndPrint("/open/v1/proxy/list", body)
@@ -76,7 +90,11 @@ func newListCmd(newClient clientFactory) *cobra.Command {
 	cmd.Flags().IntVar(&page, "page", 1, "Page number")
 	cmd.Flags().IntVar(&pageSize, "page-size", 10, "Number of items per page (max 100)")
 	cmd.Flags().StringVar(&ids, "ids", "", "Comma-separated proxy IDs")
-	cmd.Flags().StringVar(&proxyGroupID, "proxy-group-id", "", "Proxy group ID to filter (\"0\" = ungrouped)")
+	cmd.Flags().StringVar(&serialNos, "serial-nos", "", "Comma-separated proxy serial numbers (max 10, numeric only)")
+	cmd.Flags().StringVar(&scheme, "scheme", "", "Proxy type: socks5, http, https")
+	cmd.Flags().StringVar(&groupID, "proxy-group-id", "", "Proxy group ID to filter, numeric (\"0\" = ungrouped)")
+	cmd.Flags().StringVar(&remark, "remark", "", "Remark, fuzzy match")
+	cmd.Flags().StringVar(&config, "config", "", "Proxy configuration, fuzzy match (format: scheme://server:port)")
 
 	return cmd
 }

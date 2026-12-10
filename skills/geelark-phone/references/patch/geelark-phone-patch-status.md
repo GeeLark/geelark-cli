@@ -1,15 +1,15 @@
 # phone patch status
 
-Query the install status of an Xposed patch. Supports Android 12/13/14/15/16.
+Query the install status of an Xposed patch. Supports Android 12-17.
 
 - `--type 1`: query by patch ID (Android 12/13/15 only, requires `--patch-id` and `--id`).
-- `--type 2`: query by task ID (all supported Android versions, requires `--task-id`).
+- `--type 2`: query by task ID (Android 12-17, requires `--task-id`).
 
 ## Key Flags
 
 | Flag | Description |
 |------|-------------|
-| `--type <n>` | Query type: 1=by patchId (Android 12/13/15), 2=by taskId (all) (required) |
+| `--type <n>` | Query type: 1=by patchId (Android 12/13/15), 2=by taskId (Android 12-17) (required) |
 | `--patch-id <text>` | Patch ID, required when type=1 |
 | `--id <text>` | Cloud phone ID, required when type=1 |
 | `--task-id <text>` | Task ID returned by `patch install`, required when type=2 |

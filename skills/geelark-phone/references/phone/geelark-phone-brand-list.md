@@ -6,7 +6,7 @@ List supported cloud phone brands and models for a given Android version.
 
 | Flag | Description |
 |------|-------------|
-| `--android-ver <n>` | Android version 10-16 (required) |
+| `--android-ver <n>` | Android version 10-17 (required) |
 
 ## Examples
 

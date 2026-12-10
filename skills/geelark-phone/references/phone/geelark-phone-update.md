@@ -12,7 +12,7 @@ Update cloud phone information. **Do not call while starting a cloud phone.**
 | `--group-id <text>` | New group ID |
 | `--tag-ids <csv>` | New tag IDs |
 | `--proxy-id <text>` | Proxy ID |
-| `--net-type <n>` | Network type: 0=Wi-Fi, 1=Mobile, 2=Based on IP (Android 12/13/14/15/16 only) |
+| `--net-type <n>` | Network type: 0=Wi-Fi, 1=Mobile, 2=Based on IP (Android 12/13/14/15/16/17 only) |
 | `--data <json>` | Additional JSON data (e.g. proxyConfig, chargeMode, phoneNumber) |
 
 ### Proxy Config (proxyConfig in --data)

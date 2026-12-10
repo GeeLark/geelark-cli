@@ -1,6 +1,6 @@
 # phone set-net-type
 
-Set cloud phone network connection mode. Only supported on Android 12-16.
+Set cloud phone network connection mode. Only supported on Android 12-17.
 
 ## Key Flags
 

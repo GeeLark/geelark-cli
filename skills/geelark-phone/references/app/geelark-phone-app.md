@@ -322,7 +322,7 @@ Team application management sub-commands.
 | `remove` | Remove an app from team applications |
 | `set-auth` | Set team app authorization |
 | `set-auto-start` | Enable/disable auto-start |
-| `set-keep-alive` | Enable/disable keep-alive (Pro plan, Android 12-15) |
+| `set-keep-alive` | Enable/disable keep-alive (Pro plan, Android 12-17) |
 | `set-root` | Enable/disable ROOT access |
 | `set-auto-install` | Enable/disable auto-install |
 | `set-hide` | Set team app hidden status |
@@ -424,7 +424,7 @@ geelark-cli phone app team-app set-auto-start --id "team_app_id" --opera 1
 
 ### team-app set-keep-alive
 
-Enable/disable keep-alive. Only Pro plan, Android 12-15. Max 1 app can be kept alive.
+Enable/disable keep-alive. Only Pro plan, Android 12-17. Max 1 app can be kept alive. On Android 12/13/15 restart the app after enabling; on Android 14/16/17 it takes effect immediately.
 
 | Flag | Description |
 |------|-------------|
@@ -479,7 +479,7 @@ geelark-cli phone app team-app set-auto-install --id "team_app_id" --opera 1
 
 ### team-app set-hide
 
-Set the hidden status of a team app. Only supported on Android 12, 13, and 15.
+Set the hidden status of a team app. Only supported on Android 12-17.
 
 | Flag | Description |
 |------|-------------|

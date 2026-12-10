@@ -16,7 +16,7 @@ Quick create a single cloud phone using flat flags. For batch creation, use `cre
 | `--profile-group <text>` | Group name (auto-created if not exists) |
 | `--profile-tags <csv>` | Tag names (auto-created if not exists) |
 | `--profile-note <text>` | Remark |
-| `--net-type <n>` | Network: 0=Wi-Fi, 1=Mobile, 2=Based on IP (Android 12/13/14/15/16 only) |
+| `--net-type <n>` | Network: 0=Wi-Fi, 1=Mobile, 2=Based on IP (Android 12/13/14/15/16/17 only) |
 | `--phone-number <text>` | Custom phone number (auto-generated if empty) |
 | `--phone-name <text>` | Device name (auto-generated if empty, not on Android 9/11) |
 

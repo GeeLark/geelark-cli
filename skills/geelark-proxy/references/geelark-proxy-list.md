@@ -1,6 +1,6 @@
 # proxy list
 
-List all proxies with pagination. Supports filtering by ID and by proxy group.
+List all proxies with pagination. Optional filters can be combined; only proxies matching all provided filters are returned.
 
 ## Key Flags
 
@@ -9,7 +9,11 @@ List all proxies with pagination. Supports filtering by ID and by proxy group.
 | `--page <n>` | Page number, min 1 (default 1) |
 | `--page-size <n>` | Page size, 1-100 (default 10) |
 | `--ids <csv>` | Filter by proxy IDs, comma-separated |
-| `--proxy-group-id <text>` | Filter by proxy group ID (`"0"` = ungrouped) |
+| `--serial-nos <csv>` | Filter by proxy serial numbers, comma-separated (max 10, numeric only) |
+| `--scheme <text>` | Filter by proxy type: socks5, http, https |
+| `--proxy-group-id <text>` | Filter by proxy group ID, numeric (`"0"` = ungrouped) |
+| `--remark <text>` | Filter by remark, fuzzy match |
+| `--config <text>` | Filter by proxy configuration, fuzzy match (format: scheme://server:port) |
 
 ## Examples
 
@@ -25,6 +29,9 @@ geelark-cli proxy list --page 1 --page-size 10 --proxy-group-id "123456789012345
 
 # Show only ungrouped proxies
 geelark-cli proxy list --page 1 --page-size 10 --proxy-group-id "0"
+
+# Combined filters: serial numbers, type, remark, config
+geelark-cli proxy list --page 1 --page-size 10 --serial-nos "1,2" --scheme socks5 --remark "test proxy" --config "192.3.8.1"
 ```
 
 ## Response Fields

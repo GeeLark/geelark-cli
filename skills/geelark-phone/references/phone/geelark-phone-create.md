@@ -6,7 +6,7 @@ Batch create cloud phones. Basic plan supports 1 at a time; Pro plan supports ba
 
 | Flag | Description |
 |------|-------------|
-| `--mobile-type <text>` | Android version: Android 9/10/11/12/13/14/15/16 (default "Android 12") |
+| `--mobile-type <text>` | Android version: Android 9/10/11/12/13/14/15/16/17 (default "Android 12") |
 | `--charge-mode <n>` | Billing mode: 0=on-demand, 1=monthly |
 | `--region <text>` | Region: cn, sgp, us (required) |
 | `--data <json>` | JSON array of environment parameters (required) |
@@ -15,7 +15,7 @@ Batch create cloud phones. Basic plan supports 1 at a time; Pro plan supports ba
 
 | Parameter | Required | Description |
 |-----------|----------|-------------|
-| `mobileType` | No | Per-phone Android version (Android 9/10/11/12/13/14/15/16); falls back to the top-level `--mobile-type` if not specified |
+| `mobileType` | No | Per-phone Android version (Android 9/10/11/12/13/14/15/16/17); falls back to the top-level `--mobile-type` if not specified |
 | `profileName` | Yes | Cloud phone name |
 | `proxyInformation` | No | Proxy string, e.g. socks5://user:pass@host:port; set `LocalNetwork` to use no proxy (requires client network extension enabled) |
 | `refreshUrl` | No | Proxy refresh URL |
@@ -36,7 +36,7 @@ Batch create cloud phones. Basic plan supports 1 at a time; Pro plan supports ba
 | `surfaceBrandName` | No | Phone brand (from brand-list) |
 | `surfaceModelName` | No | Phone model (from brand-list) |
 | `isTeamBrand` | No | Whether brand is team-uploaded |
-| `netType` | No | Network: 0=Wi-Fi, 1=Mobile, 2=Based on IP (Android 12/13/14/15/16 only) |
+| `netType` | No | Network: 0=Wi-Fi, 1=Mobile, 2=Based on IP (Android 12/13/14/15/16/17 only) |
 | `phoneNumber` | No | Custom phone number (auto-generated if empty) |
 | `phoneName` | No | Device name (auto-generated if empty, not on Android 9/11) |
 | `wifiId` | No | Wi-Fi name, max 16 chars |

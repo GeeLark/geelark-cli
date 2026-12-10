@@ -2,8 +2,8 @@
 
 Set cloud phone network settings including access blacklist and proxy direct whitelist.
 
-- Access blacklist: max 3 domains, blocks cloud phone access to these domains, supports Android 9/10/11/12/13/15. Takes effect immediately.
-- Proxy direct whitelist: max 3 domains that bypass the proxy and connect directly (saves traffic), supports Android 12/13/14/15/16. Subdomains are automatically included (e.g. `example.com` covers subdomains, no wildcard needed).
+- Access blacklist: max 3 domains, blocks cloud phone access to these domains, supports Android 9-17. Takes effect immediately.
+- Proxy direct whitelist: max 3 domains that bypass the proxy and connect directly (saves traffic), supports Android 12-17. Subdomains are automatically included (e.g. `example.com` covers subdomains, no wildcard needed).
 
 Each list is only updated when its flag is explicitly set; pass an empty string to clear it.
 

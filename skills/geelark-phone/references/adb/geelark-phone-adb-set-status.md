@@ -1,6 +1,6 @@
 # phone adb set-status
 
-Enable or disable ADB on cloud phones. Supports Android 9/11/12/13/14/15/16. Phone must be started first. Wait ~3 seconds after enabling before retrieving connection info.
+Enable or disable ADB on cloud phones. Supports Android 9-17. Phone must be started first. Wait ~3 seconds after enabling before retrieving connection info.
 
 ## Key Flags
 
