@@ -51,4 +51,5 @@ geelark-cli proxy list --page 1 --page-size 10 --serial-nos "1,2" --scheme socks
 | `list[].port` | integer | Proxy port |
 | `list[].username` | string | Proxy username |
 | `list[].password` | string | Proxy password |
-| `list[].proxyGroupId` | string | Proxy group ID (`"0"` = ungrouped) |
+| `list[].proxyGroup.id` | string | Proxy group ID (`"0"` = ungrouped) |
+| `list[].proxyGroup.name` | string | Proxy group name |

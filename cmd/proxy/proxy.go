@@ -69,7 +69,7 @@ only proxies matching all provided filters are returned.`,
 				body["scheme"] = scheme
 			}
 			if groupID != "" {
-				body["groupId"] = groupID
+				body["groupIds"] = []string{groupID}
 			}
 			if remark != "" {
 				body["remark"] = remark
@@ -135,7 +135,7 @@ proxyQueryChannel: 1=IPApi, 2=IP2Location (default 2)`,
 		},
 	}
 
-	cmd.Flags().StringVar(&dataJSON, "data", "", "JSON array of proxy items [{scheme,server,port,username,password,proxyQueryChannel}] (required)")
+	cmd.Flags().StringVar(&dataJSON, "data", "", "JSON array of proxy items [{scheme,server,port,username,password,proxyQueryChannel,groupId}] (required)")
 	_ = cmd.MarkFlagRequired("data")
 
 	return cmd
@@ -176,7 +176,7 @@ Use 'add' for batch creation.`,
 				item["proxyQueryChannel"] = proxyQueryChannel
 			}
 			if proxyGroupID != "" {
-				item["proxyGroupId"] = proxyGroupID
+				item["groupId"] = proxyGroupID
 			}
 
 			body := map[string]interface{}{
@@ -246,7 +246,7 @@ proxyQueryChannel: 1=IPApi, 2=IP2Location (default keeps original)`,
 		},
 	}
 
-	cmd.Flags().StringVar(&dataJSON, "data", "", "JSON array of proxy update items [{id,scheme,server,port,username,password,proxyQueryChannel}] (required)")
+	cmd.Flags().StringVar(&dataJSON, "data", "", "JSON array of proxy update items [{id,scheme,server,port,username,password,proxyQueryChannel,groupId}] (required)")
 	_ = cmd.MarkFlagRequired("data")
 
 	return cmd
@@ -288,7 +288,7 @@ Use 'update' for batch updates.`,
 				item["proxyQueryChannel"] = proxyQueryChannel
 			}
 			if proxyGroupIDSet {
-				item["proxyGroupId"] = proxyGroupID
+				item["groupId"] = proxyGroupID
 			}
 
 			body := map[string]interface{}{
