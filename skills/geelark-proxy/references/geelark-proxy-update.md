@@ -39,6 +39,7 @@ geelark-cli proxy update --data "[{\"id\":\"id1\",\"scheme\":\"socks5\",\"server
 
 | Code | Description |
 |------|-------------|
+| 40000 | Unknown error |
 | 40005 | Proxy not found |
 | 45003 | Proxy not allowed |
 | 45004 | Check proxy failed |

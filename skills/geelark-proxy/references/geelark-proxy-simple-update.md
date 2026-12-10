@@ -12,7 +12,7 @@ Quick update a single proxy using flat flags. For batch updates, use `update`.
 | `--port <n>` | Proxy port (required) |
 | `--username <text>` | Proxy username (optional) |
 | `--password <text>` | Proxy password (optional) |
-| `--proxy-query-channel <n>` | Detection channel: 1=IP-API, 2=IP2Location (default 2) |
+| `--proxy-query-channel <n>` | Detection channel: 1=IP-API, 2=IP2Location (default keeps original) |
 | `--proxy-group-id <text>` | Proxy group ID (`"0"` = ungrouped). Use this flag explicitly to move the proxy to a group |
 
 ## Examples
@@ -49,6 +49,7 @@ geelark-cli proxy simple-update --id "proxy_id" --scheme socks5 --server 192.3.8
 
 | Code | Description |
 |------|-------------|
+| 40000 | Unknown error |
 | 40005 | Proxy not found |
 | 45003 | Proxy not allowed |
 | 45004 | Check proxy failed |

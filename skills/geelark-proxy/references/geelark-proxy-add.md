@@ -42,6 +42,7 @@ geelark-cli proxy add --data "[{\"scheme\":\"socks5\",\"server\":\"192.3.8.1\",\
 
 | Code | Description |
 |------|-------------|
+| 40000 | Unknown error |
 | 45003 | Proxy not allowed |
 | 45004 | Check proxy failed |
 | 45007 | Proxy already exists |
