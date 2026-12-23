@@ -19,6 +19,7 @@ YouTube publish Short.
 | `--description <text>` | Description (max 5000 chars) |
 | `--ai-tag` | AI label (default false) |
 | `--tags <csv>` | Comma-separated tags, up to 15 tags, each tag 1-30 chars |
+| `--audience` | Audience setting: true = made for children, false = not made for children (default false) |
 | `--name <text>` | Task name (max 128 chars) |
 | `--remark <text>` | Remark (max 200 chars) |
 

@@ -18,6 +18,7 @@ YouTube publish video.
 | `--wait-time-after-publishing <n>` | Waiting time after publishing, in minutes, 0-100 (optional) |
 | `--ai-tag` | AI label (default false) |
 | `--tags <csv>` | Comma-separated tags, up to 15 tags, each tag 1-30 chars |
+| `--audience` | Audience setting: true = made for children, false = not made for children (default false) |
 
 ## Example
 

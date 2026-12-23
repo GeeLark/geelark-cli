@@ -1230,7 +1230,7 @@ func newInstagramLikeCmd(newClient clientFactory) *cobra.Command {
 func newYouTubePubVideoCmd(newClient clientFactory) *cobra.Command {
 	var id, name, remark, title, description, video, tags string
 	var scheduleAt int64
-	var isDisclosureMandatory, aiTag bool
+	var isDisclosureMandatory, aiTag, audience bool
 	var waitTimeAfterPublishing int
 	var waitTimeSet bool
 	cmd := &cobra.Command{
@@ -1262,6 +1262,9 @@ func newYouTubePubVideoCmd(newClient clientFactory) *cobra.Command {
 			if tags != "" {
 				body["tags"] = strings.Split(tags, ",")
 			}
+			if audience {
+				body["audience"] = true
+			}
 			result, err := c.PostAndPrint("/open/v1/rpa/task/youtubePubVideo", body)
 			if err != nil {
 				return err
@@ -1281,6 +1284,7 @@ func newYouTubePubVideoCmd(newClient clientFactory) *cobra.Command {
 	cmd.Flags().IntVar(&waitTimeAfterPublishing, "wait-time-after-publishing", 0, "Waiting time after publishing, in minutes, 0-100")
 	cmd.Flags().BoolVar(&aiTag, "ai-tag", false, "AI label, defaults to false")
 	cmd.Flags().StringVar(&tags, "tags", "", "Comma-separated tags, up to 15 tags, each tag 1-30 chars")
+	cmd.Flags().BoolVar(&audience, "audience", false, "Audience setting: true = made for children, false = not made for children (default false)")
 	_ = cmd.MarkFlagRequired("id")
 	_ = cmd.MarkFlagRequired("schedule-at")
 	_ = cmd.MarkFlagRequired("title")
@@ -1301,7 +1305,7 @@ func newYouTubePubShortCmd(newClient clientFactory) *cobra.Command {
 	var id, name, remark, title, video, sameStyleUrl, description, tags string
 	var scheduleAt int64
 	var sameStyleVoice, originalVoice int
-	var isDisclosureMandatory, needShareLink, aiTag bool
+	var isDisclosureMandatory, needShareLink, aiTag, audience bool
 	cmd := &cobra.Command{
 		Use:   "youtube-pub-short",
 		Short: "YouTube publish Short",
@@ -1337,6 +1341,9 @@ func newYouTubePubShortCmd(newClient clientFactory) *cobra.Command {
 			if tags != "" {
 				body["tags"] = strings.Split(tags, ",")
 			}
+			if audience {
+				body["audience"] = true
+			}
 			result, err := c.PostAndPrint("/open/v1/rpa/task/youtubePubShort", body)
 			if err != nil {
 				return err
@@ -1359,6 +1366,7 @@ func newYouTubePubShortCmd(newClient clientFactory) *cobra.Command {
 	cmd.Flags().StringVar(&description, "description", "", "Description, up to 5000 chars")
 	cmd.Flags().BoolVar(&aiTag, "ai-tag", false, "AI label, defaults to false")
 	cmd.Flags().StringVar(&tags, "tags", "", "Comma-separated tags, up to 15 tags, each tag 1-30 chars")
+	cmd.Flags().BoolVar(&audience, "audience", false, "Audience setting: true = made for children, false = not made for children (default false)")
 	_ = cmd.MarkFlagRequired("id")
 	_ = cmd.MarkFlagRequired("schedule-at")
 	_ = cmd.MarkFlagRequired("title")
