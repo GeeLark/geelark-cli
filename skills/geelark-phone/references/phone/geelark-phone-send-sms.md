@@ -1,6 +1,6 @@
 # phone send-sms
 
-Send SMS to a cloud phone. Phone must be started first. Supports Android 12/13/14/15.
+Send SMS to a cloud phone. Phone must be started first. Supports Android 12-17.
 
 ## Key Flags
 

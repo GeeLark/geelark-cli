@@ -1059,7 +1059,7 @@ func newSendSMSCmd(newClient clientFactory) *cobra.Command {
 		Use:   "send-sms",
 		Short: "Send SMS to a cloud phone",
 		Long: `Send SMS to a cloud phone. Cloud phone must be started first.
-Supports Android 12/13/14/15.`,
+Supports Android 12-17.`,
 		Example: `  geelark-cli phone send-sms --id "phone_id" --phone-number "+17723504471" --text "your code: 6666"`,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			c, err := newClient()
